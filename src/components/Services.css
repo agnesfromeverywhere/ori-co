@@ -1,0 +1,91 @@
+.services {
+  padding: 5rem 4rem;
+  border-top: 1px solid var(--border);
+}
+.services-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: end;
+  margin-bottom: 3.5rem;
+}
+.services-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+.service-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 1.625rem 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: all var(--normal) var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.service-row::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0;
+  background: var(--accent-gold);
+  transition: width var(--normal) var(--ease);
+}
+.service-row:hover::before { width: 3px; }
+.service-row:hover { padding-left: 0.875rem; background: rgba(0,0,0,0.015); }
+.service-row:hover .srv-num { color: var(--accent-gold); }
+.service-row:hover .srv-arrow { transform: translateX(0); opacity: 1; }
+
+.srv-num {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  transition: color var(--fast);
+}
+.srv-name {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.srv-desc {
+  font-size: 0.775rem;
+  color: var(--text-secondary);
+  margin-top: 0.2rem;
+  font-weight: 300;
+  max-width: 55ch;
+}
+.srv-right {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+.srv-tag {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.srv-arrow {
+  font-size: 0.875rem;
+  color: var(--accent-warm);
+  transform: translateX(-8px);
+  opacity: 0;
+  transition: all var(--normal) var(--ease);
+}
+
+@media (max-width: 768px) {
+  .services { padding: 4rem 1.5rem; }
+  .services-head { grid-template-columns: 1fr; }
+  .service-row { grid-template-columns: 2rem 1fr; }
+  .srv-right { display: none; }
+}

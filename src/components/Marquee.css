@@ -1,0 +1,24 @@
+.marquee-wrap {
+  overflow: hidden;
+  background: var(--bg-dark);
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 28s linear infinite;
+}
+.marquee-item {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(247, 245, 241, 0.35);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+}
+.marquee-sep { color: var(--accent-gold); font-size: 0.45rem; }
