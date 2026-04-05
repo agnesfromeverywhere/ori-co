@@ -1,0 +1,92 @@
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 7.25rem 4rem 3rem;
+  border-bottom: 1px solid var(--border);
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 3rem;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: fadeUp 0.8s 0.1s var(--ease) both;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: var(--accent-gold);
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 6vw, 6.5rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  animation: fadeUp 0.8s 0.2s var(--ease) both;
+}
+.hero-title em { font-style: italic; color: var(--accent-warm); }
+
+.hero-right {
+  padding-bottom: 0.5rem;
+  animation: fadeUp 0.8s 0.35s var(--ease) both;
+}
+.hero-desc {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 42ch;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+.hero-actions { display: flex; gap: 0.875rem; align-items: center; }
+
+.hero-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+  margin-top: 2.5rem;
+  animation: fadeUp 0.8s 0.5s var(--ease) both;
+}
+.hero-bar-item {
+  padding: 1.75rem 0;
+  border-right: 1px solid var(--border);
+}
+.hero-bar-item:last-child { border-right: none; padding-left: 2rem; }
+.hero-bar-item:not(:first-child) { padding-left: 2rem; }
+
+.bar-num {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.bar-num em { font-style: normal; color: var(--accent-gold); }
+.bar-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 5.5rem 1.5rem 3rem; }
+  .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-bar { grid-template-columns: repeat(2, 1fr); }
+  .hero-bar-item:nth-child(2) { border-right: none; }
+}
